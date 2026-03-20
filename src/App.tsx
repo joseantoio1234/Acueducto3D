@@ -1,21 +1,45 @@
-import { Button } from "@/components/ui/button"
+import { Canvas } from '@react-three/fiber'
+import { OrbitControls, Environment } from '@react-three/drei'
+import { Model } from './components/Modelo1'
+import { Suspense } from 'react';
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
 
-export function App() {
+function App() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
+    <div className='h-dvh w-full relative overflow-hidden'>
+
+      <Navbar />
+      <div className="absolute inset-0 flex flex-col items-center justify-center z-10 pointer-events-none">
+        <h1 className="text-4xl md:text-5xl font-bold text-white uppercase tracking-wider drop-shadow-lg">
+          Modelo 3D
+        </h1>
+
+        <h3 className="text-lg md:text-xl font-medium text-cascada mt-1 drop-shadow-md opacity-90">
+          Jose Antonio Gonzalez Mejias
+        </h3>
       </div>
+
+      <Canvas camera={{ position: [0, 5, 25], fov: 80 }}>
+        <Suspense fallback={null}>
+          <Environment
+            files="/industrial_sunset_02_puresky_4k.exr"
+            background
+          />
+          <Model />
+        </Suspense>
+        <OrbitControls
+          enableZoom={true}
+          makeDefault
+          autoRotate
+          autoRotateSpeed={-1.5}
+          
+        />
+      </Canvas>
+      <Footer />
+
     </div>
   )
 }
 
-export default App
+export default App;
